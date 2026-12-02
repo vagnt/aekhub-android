@@ -223,7 +223,10 @@ private fun AppRoot(deep: MutableStateFlow<Deep?>) {
             r.startsWith("post/") -> gr.aekhub.app.data.Analytics.screen(ctx, "Άρθρο", 1, id)
             r.startsWith("match/") -> gr.aekhub.app.data.Analytics.screen(ctx, "Αγώνας", 4, id)
             r.startsWith("cat/") -> gr.aekhub.app.data.Analytics.screen(ctx, "Κατηγορία", 3)
-            else -> gr.aekhub.app.data.Analytics.screen(ctx, when (r) { "matches" -> "Αγώνες"; "standings" -> "Βαθμολογίες"; "me" -> "Εγώ"; "search" -> "Αναζήτηση"; "feed" -> "Ροή ειδήσεων"; else -> r.substringBefore('/') }, 6)
+            // «Άλλο» (k=6): κωδικός οθόνης στο oid → στο 📊 Analytics του site «Εφαρμογή: Αγώνες» αντί για «Άλλη σελίδα»
+            // (ίδιοι κωδικοί με iOS και aekhub-site → aekan_app_screens())
+            else -> gr.aekhub.app.data.Analytics.screen(ctx, when (r) { "matches" -> "Αγώνες"; "standings" -> "Βαθμολογίες"; "me" -> "Εγώ"; "search" -> "Αναζήτηση"; "feed" -> "Ροή ειδήσεων"; else -> r.substringBefore('/') }, 6,
+                when (r.substringBefore('/')) { "matches" -> 1L; "standings" -> 2L; "me" -> 3L; "feed" -> 4L; "search" -> 5L; "event" -> 6L; else -> 0L })
         }
     }
 
